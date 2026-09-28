@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Services',
-  description: 'Legal and medical administrative virtual assistant services, with clear scope and transparent pricing.',
+  description: 'Legal virtual assistant and medical malpractice litigation support services, with clear scope and transparent pricing.',
 };
 
 const legal = [
@@ -17,12 +17,13 @@ const legal = [
   'Practice-management setup (Clio, MyCase, and similar), templates, and checklists',
 ];
 
-const medical = [
-  'Patient scheduling and reminder workflows',
-  'Records requests, tracking, and organization',
-  'Insurance and prior-authorization paperwork preparation',
-  'Documentation quality review and data entry',
-  'Policy, SOP, and compliance checklist development',
+const medicalLitigation = [
+  'Medical record collection, organization, and indexing',
+  'Chronological summaries and timelines built from the medical record',
+  'Flagging documentation gaps, inconsistencies, or standard-of-care red flags for attorney review',
+  'Records-request tracking and follow-up with providers and facilities',
+  'Terminology translation and plain-language summaries of clinical documentation for the case file',
+  'Organizing records for expert review and deposition preparation',
 ];
 
 export default function Services() {
@@ -43,9 +44,9 @@ export default function Services() {
             <ul className="checks">{legal.map((i) => <li key={i}>{i}</li>)}</ul>
           </div>
           <div className="card">
-            <h2>Medical administrative support</h2>
-            <p className="muted">For practices and healthcare offices, drawing on a background in EMS and clinical quality assurance.</p>
-            <ul className="checks">{medical.map((i) => <li key={i}>{i}</li>)}</ul>
+            <h2>Medical malpractice &amp; PI litigation support</h2>
+            <p className="muted">For attorneys handling medical malpractice or personal injury cases, drawing on a clinical background in EMS and hospital quality assurance.</p>
+            <ul className="checks">{medicalLitigation.map((i) => <li key={i}>{i}</li>)}</ul>
           </div>
         </div>
       </section>
@@ -62,7 +63,7 @@ export default function Services() {
             <div className="card">
               <h3>Hourly</h3>
               <p className="price">From $45/hr</p>
-              <p>Flexible support as needed. Rates depend on task complexity. Billed via invoice.</p>
+              <p>Flexible support as needed. Rates depend on task complexity. Invoiced monthly.</p>
             </div>
             <div className="card">
               <h3>Monthly retainer</h3>
@@ -77,9 +78,11 @@ export default function Services() {
         <div className="container">
           <h2>What I do not do</h2>
           <p>
-            I do not give legal advice, represent clients, appear in court, sign on your behalf, or make
-            legal judgments. I am not an attorney. All work is done at the direction of, and reviewed by,
-            a licensed attorney or the responsible professional.
+            I do not give legal or medical advice, represent clients, appear in court, sign on your behalf,
+            or make legal or clinical judgments. I am not an attorney or a medical professional. Medical
+            record review is organizational and summary work only; determinations of standard of care,
+            causation, or damages remain with the attorney and any retained expert. All work is done at
+            the direction of, and reviewed by, a licensed attorney or the responsible professional.
           </p>
           <p><Link href="/contact" className="btn">Start with a trial project</Link></p>
         </div>

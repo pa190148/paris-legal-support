@@ -15,7 +15,7 @@ export default function Home() {
             <Link href="/contact" className="btn">Book a Paid Trial Project</Link>
             <Link href="/services" className="btn btn-ghost">See services</Link>
           </div>
-          <p className="hero-note">Built for solo practitioners and small firms. Familiar with PA and Lancaster County court procedures.</p>
+          <p className="hero-note">Built for solo practitioners and small firms. Familiar with Pennsylvania state court procedures and e-filing.</p>
         </div>
       </section>
 
