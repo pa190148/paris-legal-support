@@ -20,3 +20,5 @@ Next.js (App Router) + Supabase. Deploys to Vercel.
 3. Project > Settings > Domains > add `parislegalsupport.com` and `www.parislegalsupport.com`.
 4. At your registrar, add the DNS records Vercel shows (typically an A record `76.76.21.21` for the apex
    and a CNAME `cname.vercel-dns.com` for `www`; use the exact values Vercel displays).
+
+Deploys to production via Vercel from the main branch.
