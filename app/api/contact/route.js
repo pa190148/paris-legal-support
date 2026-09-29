@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import nodemailer from 'nodemailer';
 
 export const runtime = 'nodejs';
 
@@ -13,6 +14,26 @@ function throttled(ip) {
 }
 
 const clean = (v, max) => String(v ?? '').trim().slice(0, max);
+const escapeHtml = (s) =>
+  String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nl2br = (s) => escapeHtml(s).replace(/\n/g, '<br>');
+
+let cachedTransport;
+function getTransport() {
+  if (cachedTransport) return cachedTransport;
+  const host = process.env.SMTP_HOST;
+  const port = Number(process.env.SMTP_PORT || 587);
+  const user = process.env.SMTP_USER;
+  const pass = process.env.SMTP_PASS;
+  if (!host || !user || !pass) return null;
+  cachedTransport = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+  });
+  return cachedTransport;
+}
 
 export async function POST(req) {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
@@ -35,18 +56,86 @@ export async function POST(req) {
     return Response.json({ error: 'Please complete all required fields with a valid email.' }, { status: 400 });
   }
 
-  const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) {
-    console.error('Supabase env vars missing');
-    return Response.json({ error: 'Form is not configured yet. Please email directly.' }, { status: 500 });
+  const notifyTo = process.env.CONTACT_TO_EMAIL || 'info@parislegalsupport.com';
+  const senderUser = process.env.SMTP_USER;
+  const fromAddress = senderUser ? `"Paris Legal Support" <${senderUser}>` : null;
+
+  let emailSent = false;
+  const transport = getTransport();
+  if (transport && fromAddress) {
+    try {
+      // Notification to Mackenzie, with reply-to set to the submitter so replying goes straight to them.
+      await transport.sendMail({
+        from: fromAddress,
+        to: notifyTo,
+        replyTo: row.email,
+        subject: `New inquiry from ${row.name}${row.firm ? ` (${row.firm})` : ''}`,
+        text: [
+          `Name: ${row.name}`,
+          `Email: ${row.email}`,
+          `Firm: ${row.firm || '-'}`,
+          `Service: ${row.service || '-'}`,
+          '',
+          'Message:',
+          row.message,
+        ].join('\n'),
+        html: `
+          <p><strong>Name:</strong> ${escapeHtml(row.name)}</p>
+          <p><strong>Email:</strong> ${escapeHtml(row.email)}</p>
+          <p><strong>Firm:</strong> ${escapeHtml(row.firm || '-')}</p>
+          <p><strong>Service:</strong> ${escapeHtml(row.service || '-')}</p>
+          <p><strong>Message:</strong><br>${nl2br(row.message)}</p>
+        `,
+      });
+      emailSent = true;
+
+      // Auto-reply to the person who submitted the form.
+      await transport.sendMail({
+        from: fromAddress,
+        to: row.email,
+        subject: 'Thanks for reaching out — Paris Legal Support',
+        text: [
+          `Hi ${row.name},`,
+          '',
+          'Thank you for reaching out to Paris Legal Support. I received your message and will reply within one business day with a scope and quote.',
+          '',
+          'For reference, here is what you sent:',
+          row.message,
+          '',
+          'Best,',
+          'Mackenzie Paris',
+          'Paris Legal Support',
+          notifyTo,
+        ].join('\n'),
+        html: `
+          <p>Hi ${escapeHtml(row.name)},</p>
+          <p>Thank you for reaching out to Paris Legal Support. I received your message and will reply within one business day with a scope and quote.</p>
+          <p style="color:#5b6577;font-size:.9em">For reference, here is what you sent:<br>${nl2br(row.message)}</p>
+          <p>Best,<br>Mackenzie Paris<br>Paris Legal Support</p>
+        `,
+      });
+    } catch (err) {
+      console.error('Contact form email send failed', err.message);
+    }
+  } else {
+    console.error('SMTP env vars missing (SMTP_HOST/SMTP_PORT/SMTP_USER/SMTP_PASS); skipping email send');
   }
 
-  const supabase = createClient(url, key, { auth: { persistSession: false } });
-  const { error } = await supabase.from('inquiries').insert(row);
-  if (error) {
-    console.error('Supabase insert failed', error.message);
-    return Response.json({ error: 'Could not save your message. Please email directly.' }, { status: 500 });
+  // Best-effort logging to Supabase; does not block a successful response.
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (url && key) {
+    try {
+      const supabase = createClient(url, key, { auth: { persistSession: false } });
+      const { error } = await supabase.from('inquiries').insert(row);
+      if (error) console.error('Supabase insert failed', error.message);
+    } catch (err) {
+      console.error('Supabase insert threw', err.message);
+    }
+  }
+
+  if (!emailSent) {
+    return Response.json({ error: 'Could not send your message right now. Please email directly.' }, { status: 500 });
   }
   return Response.json({ ok: true });
 }
