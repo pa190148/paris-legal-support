@@ -57,8 +57,11 @@ export async function POST(req) {
   }
 
   const notifyTo = process.env.CONTACT_TO_EMAIL || 'info@parislegalsupport.com';
+  // The SMTP login is the real mailbox (e.g. mackenzie@parislegalsupport.com); MAIL_FROM lets that
+  // mailbox send as one of its configured aliases (e.g. info@parislegalsupport.com) instead.
   const senderUser = process.env.SMTP_USER;
-  const fromAddress = senderUser ? `"Paris Legal Support" <${senderUser}>` : null;
+  const displayFrom = process.env.MAIL_FROM || senderUser;
+  const fromAddress = displayFrom ? `"Paris Legal Support" <${displayFrom}>` : null;
 
   let emailSent = false;
   const transport = getTransport();
