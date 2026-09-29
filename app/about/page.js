@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import Image from 'next/image';
 
 export const metadata = {
   title: 'About',
@@ -9,10 +10,20 @@ export default function About() {
   return (
     <>
       <section className="page-head">
-        <div className="container">
-          <h1>About Mackenzie Paris</h1>
-          <p className="muted">Founder &amp; Legal Virtual Assistant</p>
-          <p className="lead">Nearly 15 years where a missed detail had real consequences. Now I bring that same discipline to your case files.</p>
+        <div className="container about-head">
+          <div>
+            <h1>About Mackenzie Paris</h1>
+            <p className="muted">Founder &amp; Legal Virtual Assistant</p>
+            <p className="lead">Nearly 15 years where a missed detail had real consequences. Now I bring that same discipline to your case files.</p>
+          </div>
+          <Image
+            src="/mackenzie-paris.jpg"
+            alt="Mackenzie Paris, Founder and Legal Virtual Assistant"
+            width={480}
+            height={600}
+            className="about-photo"
+            priority
+          />
         </div>
       </section>
 
@@ -50,7 +61,9 @@ export default function About() {
           <p className="note">
             The paralegal certificate is an academic credential, not a professional paralegal certification.
             My court experience is personal, as a party to my own case, not as a representative of others.
-            I am not an attorney, and I do not provide legal advice.
+            I am not an attorney, and I do not provide legal advice. My EMS and healthcare background is
+            offered as relevant experience only; I am not acting in a medical or clinical capacity through
+            this business.
           </p>
           <p><Link href="/contact" className="btn">Work with me</Link></p>
         </div>
