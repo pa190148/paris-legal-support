@@ -46,12 +46,12 @@ export default function About() {
           </p>
           <h2>Background</h2>
           <ul className="checks">
-            <li>Over two years as a self-represented litigant in an active Pennsylvania civil case: e-filing, petition drafting, and hands-on work within the PA Rules of Civil Procedure</li>
-            <li>York County 911: Communications Training Officer</li>
-            <li>Health system quality assurance and quality improvement, including electronic patient care record review</li>
-            <li>Program compliance, SOP development, and PII/PHI data privacy oversight for a state-contracted program</li>
-            <li>Working familiarity with Pennsylvania state court procedures and e-filing systems</li>
-            <li>Nearly 15 years across eight EMS agencies; Pennsylvania-licensed EMT</li>
+            <li>Two-plus years as a self-represented litigant in an active Pennsylvania civil case: e-filed petitions, drafted motions, and worked hands-on within the PA Rules of Civil Procedure from intake to hearing</li>
+            <li>Manage case files and court deadlines with the ground-level discipline of someone who has felt every deadline from the inside</li>
+            <li>Trained York County 911 communications staff as a Communications Training Officer</li>
+            <li>Reviewed electronic patient care records for a hospital system&rsquo;s quality assurance and quality improvement program</li>
+            <li>Built program compliance, SOPs, and PII/PHI data privacy oversight for a state-contracted healthcare initiative</li>
+            <li>Nearly 15 years of frontline EMS experience across eight Pennsylvania agencies; Pennsylvania-licensed EMT</li>
           </ul>
           <h2>Education</h2>
           <ul className="checks">
