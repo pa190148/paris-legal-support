@@ -54,23 +54,103 @@ export default function Services() {
       <section className="section alt">
         <div className="container">
           <h2>Pricing</h2>
+          <p className="muted center">Start with a trial project. Most firms move to a retainer from there.</p>
+          <div className="steps">
+            <div className="step"><span>1</span><h3>Trial project — $275</h3><p>One real, defined deliverable. If you retain within 14 days, the $275 credits toward your first month.</p></div>
+            <div className="step"><span>2</span><h3>Monthly retainer</h3><p>Reserved capacity at a lower effective rate than hourly work. The default path for firms that want ongoing support.</p></div>
+            <div className="step"><span>3</span><h3>Occasional support</h3><p>For firms that don&rsquo;t need ongoing capacity: flat-priced tasks, or hourly with an estimate up front.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <h2>Retainer pricing</h2>
+          <p className="muted">Reserve monthly hours at a lower rate than ad hoc work.</p>
           <div className="grid-3">
             <div className="card">
-              <h3>Paid trial project</h3>
-              <p className="price">Fixed price</p>
-              <p>A single, defined task with a written scope. 50% deposit to start, 50% on completion.</p>
+              <h3>10 hrs/mo</h3>
+              <p className="price">$750/mo</p>
+              <p className="muted small">$75/hr effective</p>
             </div>
             <div className="card">
-              <h3>Hourly</h3>
-              <p className="price">From $45/hr</p>
-              <p>Flexible support as needed. Rates depend on task complexity. Invoiced monthly.</p>
+              <h3>20 hrs/mo</h3>
+              <p className="price">$1,400/mo</p>
+              <p className="muted small">$70/hr effective</p>
             </div>
             <div className="card">
-              <h3>Monthly retainer</h3>
-              <p className="price">Custom</p>
-              <p>Reserved weekly hours at a preferred rate for firms that want consistent support.</p>
+              <h3>40 hrs/mo</h3>
+              <p className="price">$2,600/mo</p>
+              <p className="muted small">$65/hr effective</p>
             </div>
           </div>
+
+          <h3 style={{ marginTop: '48px' }}>Prefer to think in hours per week?</h3>
+          <p className="muted">Same rate structure, framed weekly. Based on ~4.33 weeks per month.</p>
+          <div style={{ overflowX: 'auto' }}>
+            <table className="price-table">
+              <thead>
+                <tr>
+                  <th>Weekly hours</th>
+                  <th>Monthly hours</th>
+                  <th>Effective rate</th>
+                  <th>Monthly price</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr className="featured-row">
+                  <td>5 hrs/wk</td>
+                  <td>~22 hrs</td>
+                  <td>$70/hr</td>
+                  <td>$1,540/mo</td>
+                </tr>
+                <tr className="featured-row">
+                  <td>10 hrs/wk</td>
+                  <td>~43 hrs</td>
+                  <td>$67/hr</td>
+                  <td>$2,900/mo</td>
+                </tr>
+                <tr>
+                  <td>15 hrs/wk</td>
+                  <td>~65 hrs</td>
+                  <td>$65/hr</td>
+                  <td>$4,225/mo</td>
+                </tr>
+                <tr>
+                  <td>20 hrs/wk</td>
+                  <td>~87 hrs</td>
+                  <td>$62/hr</td>
+                  <td>$5,400/mo</td>
+                </tr>
+                <tr>
+                  <td>25 hrs/wk</td>
+                  <td>~108 hrs</td>
+                  <td>$60/hr</td>
+                  <td>$6,480/mo</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="note">Above 25 hrs/week, capacity becomes a conversation rather than a menu item &mdash; that volume is a real staffing discussion, not just a bigger number on a rate card.</p>
+        </div>
+      </section>
+
+      <section className="section alt">
+        <div className="container">
+          <h2>Occasional support</h2>
+          <p className="muted">No ongoing retainer needed.</p>
+          <div className="two-col">
+            <div className="card">
+              <h3>Flat-priced tasks</h3>
+              <p>Bounded, well-defined work &mdash; a filing, a piece of correspondence, intake prep &mdash; priced as a flat fee agreed before work starts.</p>
+            </div>
+            <div className="card">
+              <h3>Hourly, with an estimate</h3>
+              <p className="price">$80/hr</p>
+              <p>For open-ended work, billed hourly with an estimate provided up front.</p>
+            </div>
+          </div>
+          <p className="note">Court fees and other third-party costs are always itemized separately and never bundled into a flat fee or hourly rate.</p>
         </div>
       </section>
 
@@ -79,10 +159,11 @@ export default function Services() {
           <h2>What I do not do</h2>
           <p>
             I do not give legal or medical advice, represent clients, appear in court, sign on your behalf,
-            or make legal or clinical judgments. I am not an attorney or a medical professional. Medical
-            record review is organizational and summary work only; determinations of standard of care,
-            causation, or damages remain with the attorney and any retained expert. All work is done at
-            the direction of, and reviewed by, a licensed attorney or the responsible professional.
+            or make legal or clinical judgments. I am not an attorney. Medical record review is
+            organizational and summary work only, offered as relevant experience, not as a clinical
+            capacity; determinations of standard of care, causation, or damages remain with the attorney
+            and any retained expert. All work is done at the direction of, and reviewed by, a licensed
+            attorney or the responsible professional.
           </p>
           <p><Link href="/contact" className="btn">Start with a trial project</Link></p>
         </div>
