@@ -1,4 +1,4 @@
-:root{
+✓:root{
   --navy:#14284b; --navy-2:#1e3a6b; --gold:#b8893b; --ink:#1c2433; --muted:#5b6577;
   --bg:#ffffff; --alt:#f5f6f9; --line:#e2e6ee;
   --serif: Georgia, 'Times New Roman', serif;
@@ -68,6 +68,8 @@ h1{font-size:clamp(2rem,5vw,3.1rem)} h2{font-size:clamp(1.5rem,3vw,2rem)} h3{fon
 .form input,.form select,.form textarea{font:inherit;padding:11px 12px;border:1px solid #c5ccda;border-radius:6px;width:100%}
 .form input:focus,.form select:focus,.form textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
 .hp{position:absolute;left:-9999px;height:0;width:0;opacity:0}
+.form-embed{padding:0;overflow:hidden}
+.form-embed iframe{display:block;width:100%;min-height:820px;border:0}
 .error{color:#b3261e;margin:0}
 .footer{background:#0f1d38;color:#c9d3e8;padding:52px 0 30px}
 .footer a{color:#e6ecf8}
