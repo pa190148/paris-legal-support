@@ -22,3 +22,5 @@ Next.js (App Router) + Supabase. Deploys to Vercel.
    and a CNAME `cname.vercel-dns.com` for `www`; use the exact values Vercel displays).
 
 Deploys to production via Vercel from the main branch.
+
+Collaborator access: mparisHMC also has write access to this repo so Vercel deployments aren't blocked on the Hobby plan's single-contributor limit.
