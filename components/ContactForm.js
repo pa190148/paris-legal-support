@@ -39,9 +39,11 @@ export default function ContactForm() {
       <label>Name<input name="name" required maxLength={120} /></label>
       <label>Email<input name="email" type="email" required maxLength={200} /></label>
       <label>Firm or practice (optional)<input name="firm" maxLength={200} /></label>
+      <label>State where you practice (optional)<input name="state" maxLength={60} placeholder="e.g. Pennsylvania" /></label>
       <label>What do you need help with?
         <select name="service" defaultValue="Legal VA">
           <option>Legal VA</option>
+          <option>Family law</option>
           <option>Medical administrative</option>
           <option>Not sure yet</option>
         </select>
