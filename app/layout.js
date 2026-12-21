@@ -11,7 +11,7 @@ export const metadata = {
     template: '%s | Paris Legal Support',
   },
   description:
-    'Reliable remote administrative and case-support help for Pennsylvania attorneys and small law firms: intake, scheduling, document organization, e-filing prep, and client communication.',
+    'Reliable remote administrative and case-support help for attorneys and small law firms, based in Pennsylvania: intake, scheduling, document organization, Pennsylvania e-filing prep, and client communication.',
   openGraph: {
     title: 'Paris Legal Support',
     description: 'Remote legal virtual assistant services for attorneys and small firms.',
