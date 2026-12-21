@@ -49,6 +49,7 @@ export async function POST(req) {
     name: clean(body.name, 120),
     email: clean(body.email, 200),
     firm: clean(body.firm, 200) || null,
+    state: clean(body.state, 60) || null,
     service: clean(body.service, 60) || null,
     message: clean(body.message, 4000),
   };
@@ -77,6 +78,7 @@ export async function POST(req) {
           `Name: ${row.name}`,
           `Email: ${row.email}`,
           `Firm: ${row.firm || '-'}`,
+          `State: ${row.state || '-'}`,
           `Service: ${row.service || '-'}`,
           '',
           'Message:',
@@ -86,6 +88,7 @@ export async function POST(req) {
           <p><strong>Name:</strong> ${escapeHtml(row.name)}</p>
           <p><strong>Email:</strong> ${escapeHtml(row.email)}</p>
           <p><strong>Firm:</strong> ${escapeHtml(row.firm || '-')}</p>
+          <p><strong>State:</strong> ${escapeHtml(row.state || '-')}</p>
           <p><strong>Service:</strong> ${escapeHtml(row.service || '-')}</p>
           <p><strong>Message:</strong><br>${nl2br(row.message)}</p>
         `,
