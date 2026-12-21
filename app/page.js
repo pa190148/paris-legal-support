@@ -6,7 +6,7 @@ export default function Home() {
       <section className="hero">
         <div className="container hero-inner">
           <p className="eyebrow">Remote legal virtual assistant</p>
-          <h1>Administrative back-up for busy Pennsylvania attorneys.</h1>
+          <h1>Administrative back-up for busy attorneys.</h1>
           <p className="lead">
             Intake, scheduling, document organization, e-filing prep, and client communication, handled
             carefully and confidentially so you can stay on billable work.
@@ -15,7 +15,7 @@ export default function Home() {
             <Link href="/contact" className="btn">Book a Paid Trial Project</Link>
             <Link href="/services" className="btn btn-ghost">See services</Link>
           </div>
-          <p className="hero-note">Built for solo practitioners and small firms. Familiar with Pennsylvania state court procedures and e-filing.</p>
+          <p className="hero-note">Based in Pennsylvania, supporting attorneys remotely. Administrative and case support is available to licensed attorneys in other states, under their direction and review. Court procedure and e-filing support is focused on Pennsylvania.</p>
         </div>
       </section>
 
@@ -25,7 +25,7 @@ export default function Home() {
           <div className="grid-3">
             <div className="card">
               <h3>Case administration</h3>
-              <p>Calendar and deadline tracking, file organization, exhibit and document indexing, and e-filing preparation for your review and submission.</p>
+              <p>Calendar and deadline tracking, file organization, exhibit and document indexing, and Pennsylvania e-filing preparation for your review and submission.</p>
             </div>
             <div className="card">
               <h3>Client-facing support</h3>
@@ -62,9 +62,9 @@ export default function Home() {
               are not optional. I now manage compliance and data privacy for a state-contracted program.
             </p>
             <p>
-              I hold an Academic Certificate in Paralegal Studies and am completing a B.S. in Criminal
-              Justice. I am not a licensed attorney or a certified paralegal, which is why every deliverable
-              is prepared for your review and you stay in control of the work.
+            I hold an Academic Certificate in Paralegal Studies and am completing a B.S. in Law and
+            Policy: Pre-Law. I am not a licensed attorney or a certified paralegal, which is why every
+                          deliverable is prepared for your review and you stay in control of the work.
             </p>
             <Link href="/about" className="link">More about me &rarr;</Link>
           </div>
