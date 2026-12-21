@@ -2,14 +2,14 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Services',
-  description: 'Legal virtual assistant and medical malpractice litigation support services, with clear scope and transparent pricing.',
+  description: 'Legal virtual assistant, family law, and medical malpractice litigation support services, with clear scope and transparent pricing.',
 };
 
 const legal = [
   'Client intake follow-up and conflict-check data entry',
   'Calendar, deadline, and hearing-date tracking',
   'Document organization, file indexing, and exhibit preparation',
-  'E-filing preparation for attorney review and submission',
+  'Pennsylvania e-filing preparation for attorney review and submission',
   'Drafting routine correspondence and templated documents for attorney review',
   'Case timelines, chronologies, and record summaries',
   'Client communication and appointment scheduling',
@@ -25,6 +25,16 @@ const medicalLitigation = [
   'Terminology translation and plain-language summaries of clinical documentation for the case file',
   'Organizing records for expert review and deposition preparation',
 ];
+
+const familyLaw = [
+    'Intake and case file setup for custody, divorce, and support matters',
+    'Court date and deadline tracking across custody, divorce, and support proceedings',
+    'Document organization: pleadings, financial disclosures, and exhibits',
+    'Drafting routine correspondence and templated filings for attorney review',
+    'Client communication and status updates throughout the case',
+    'Co-parenting schedule and support-worksheet preparation for attorney review',
+    'Records-request tracking (school, medical, financial) and follow-up',
+  ];
 
 export default function Services() {
   return (
@@ -47,6 +57,11 @@ export default function Services() {
             <h2>Medical malpractice &amp; PI litigation support</h2>
             <p className="muted">For attorneys handling medical malpractice or personal injury cases, drawing on a clinical background in EMS and hospital quality assurance.</p>
             <ul className="checks">{medicalLitigation.map((i) => <li key={i}>{i}</li>)}</ul>
+          </div>
+          <div className="card">
+            <h2>Family law support</h2>
+            <p className="muted">For attorneys handling custody, divorce, and support matters.</p>
+            <ul className="checks">{familyLaw.map((i) => <li key={i}>{i}</li>)}</ul>
           </div>
         </div>
       </section>
