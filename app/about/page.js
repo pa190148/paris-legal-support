@@ -56,7 +56,7 @@ export default function About() {
           <h2>Education</h2>
           <ul className="checks">
             <li>Academic Certificate in Paralegal Studies (conferred March 2026)</li>
-            <li>B.S. in Criminal Justice: Forensic Psychology, with a minor in Pre-Law (in progress), Liberty University Online</li>
+            <li>B.S. in Law and Policy: Pre-Law (in progress), Liberty University Online</li>
           </ul>
           <p className="note">
             The paralegal certificate is an academic credential, not a professional paralegal certification.
